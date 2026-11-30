@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>by heavenly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=DM+Serif+Display&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: cozy, calm and a little elegant; one maker's shop of sudoku books
+   IDEA a sunny bookshelf: the real covers stand on the shelf and gently bob, like they want to be picked
+   PICTURE the six covers themselves, bouncing in a row; entry page is a cat reading with the name grown in plants
+   COLOUR pearl shell ground, moss green support, feather red accent; the cover photos supply the rest
+   TYPE Cormorant Garamond for titles and covers + Jost for text; DM Serif Display for the leafy name
+   LAYOUT laptop: shell-photo hero, title left, three covers bobbing right; shelf of six in rows of three. phone: title, covers, shelf in two columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ede3,#1c1916);--paper:light-dark(#fbf8f2,#26221e);--ink:light-dark(#2d2620,#efe7da);--soft:light-dark(#6e6256,#b9ad9f);
+--oyster:light-dark(#d9cfbf,#3a332c);--moss:light-dark(#5b6739,#9bab6e);--red:light-dark(#8c2420,#e0726a);--line:light-dark(#d8ccbb,#3d362f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,48px)}
+.it{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+.btn{min-height:46px;padding:10px 24px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;letter-spacing:.02em;text-decoration:none;display:inline-grid;place-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.veil{--v:86%;background:linear-gradient(color-mix(in srgb,var(--bg) var(--v),transparent),color-mix(in srgb,var(--bg) var(--v),transparent)),var(--im) center/cover}
+/* nav */
+nav{position:relative;z-index:20;background:linear-gradient(rgba(40,20,10,.45),rgba(40,20,10,.45)),url(img/fawn-fur.jpg) center 35%/cover}
+nav .logo,nav a.l{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.top{--im:url(img/oyster.jpg)}
+#shelf{padding-top:clamp(28px,4vw,48px)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:60px;padding:8px max(5vw,16px)}
+.logo{font:italic 500 26px "Cormorant Garamond",serif;text-decoration:none;color:var(--ink);margin-right:auto}
+nav a.l{color:var(--ink);text-decoration:none}
+nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
+.cartbtn{position:fixed;top:14px;right:max(5vw,16px);z-index:40;box-shadow:0 6px 16px -8px rgba(40,25,10,.45);display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ink);background:linear-gradient(color-mix(in srgb,var(--paper) 72%,transparent),color-mix(in srgb,var(--paper) 72%,transparent)),url(img/shell.jpg) center/cover}
+.cartbtn b{background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
+/* book */
+.book{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:3px 7px 7px 3px;background:center/cover;display:grid;place-items:center;text-align:center;box-shadow:inset 8px 0 0 rgba(0,0,0,.16),inset 10px 0 0 rgba(255,255,255,.12),0 18px 24px -14px rgba(40,25,10,.55);text-transform:lowercase}
+.book .t{position:relative;isolation:isolate;display:grid;gap:6px;justify-items:center;}
+
+.book .t b{font-weight:600!important}.book .t i{font-weight:700}
+.book .t b{white-space:nowrap;font:500 clamp(26px,3.4vw,40px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;padding-left:.14em}
+.book .t i{font:italic 700 clamp(15px,1.5vw,18px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em}
+.book.sm .t b{font-size:15px}.book.sm .t i{font-size:9px}
+.bob{animation:bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.45s)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.shadow{height:12px;margin:10px 14% 0;border-radius:50%;background:radial-gradient(rgba(40,25,10,.28),transparent 70%);animation:sh 2.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.45s)}
+@keyframes sh{50%{transform:scaleX(.8);opacity:.6}}
+/* hero */
+.hero{position:relative;background:#cec2b8 url(img/shell.jpg) 70% 45%/cover;color:#2d2620;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(246,240,231,.94) 0,rgba(246,240,231,.8) 42%,rgba(246,240,231,.15) 78%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;min-height:min(76svh,620px)}
+.hero h1{font-size:clamp(46px,6.4vw,80px);color:#2d2620}
+.hero p{font-size:18px;max-width:30em;color:#4a3f35}
+.hero .it{color:#8c2420;margin:0 0 4px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .btn{background:#2d2620;color:#f3ede3;border-color:#2d2620}
+.hero .btn.ghost{background:rgba(255,255,255,.5);color:#2d2620}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);align-items:end}
+.trio>div:nth-child(2){margin-bottom:34px}
+/* shelf */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.head p{margin:6px 0 0;color:var(--soft);max-width:34em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.chip[aria-pressed=true]{background:linear-gradient(rgba(64,73,38,.72),rgba(64,73,38,.72)),url(img/mossrocks.jpg) center/cover;border-color:var(--moss);color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:44px 28px}
+@media(min-width:900px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 64px;max-width:1000px;margin:0 auto}}
+.item{background:none;border:0;padding:0;text-align:left;display:grid}
+.item:hover .book{animation-duration:.9s}
+.item .cap{margin-top:8px;background:color-mix(in srgb,var(--paper) 85%,transparent);border-radius:8px;padding:8px 12px}
+.item h3{font-size:24px}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:15px}
+.meta b{color:var(--ink);white-space:nowrap;font-weight:600}
+.sample{font-size:14px;color:var(--soft);margin-top:30px;text-align:center}
+/* inside */
+.inside{--im:url(img/inkbloom.jpg);--v:82%}
+.inside .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.card{position:relative;min-height:320px;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;box-shadow:0 14px 24px -14px rgba(0,0,0,.5)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card div{position:relative;background:color-mix(in srgb,var(--paper) 92%,transparent);border-radius:12px;padding:14px 16px;width:100%}
+.card h3{font-size:26px;margin-bottom:4px}
+.card p{margin:0;color:var(--soft)}
+/* textures */
+.tex{background:linear-gradient(color-mix(in srgb,var(--oyster) 82%,transparent),color-mix(in srgb,var(--oyster) 82%,transparent)),url(img/butterfly.jpg) center/cover}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.strip figure{flex:0 0 min(220px,60vw);scroll-snap-align:start;margin:0}
+.strip img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:6px;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.strip figcaption{margin-top:8px;font:italic 20px "Cormorant Garamond",serif}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-size:20px}
+/* about */
+.about{background:linear-gradient(rgba(64,73,38,.86),rgba(64,73,38,.86)),url(img/mossrocks.jpg) center/cover;color:#f6f1e6}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about .pics img{border-radius:10px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.about .pics img:nth-child(2){margin-top:40px}
+.about p{font-size:17px;max-width:34em}
+.about .it{color:#f3ddb2}
+footer.band{background:linear-gradient(rgba(40,20,10,.55),rgba(40,20,10,.62)),url(img/fawn-fur.jpg) center/cover;color:#fbf3e6;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer a{color:#f3ddb2}
+footer form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
+footer input{flex:1 1 200px;width:auto;background:#3a312a;border-color:#5a4d40;color:#fff}
+label{font-weight:500;font-size:15px;display:block;margin-bottom:4px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,24,18,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.sheet{--im:url(img/orchid.jpg);--v:90%;border-radius:18px;width:min(940px,100%);max-height:calc(100svh - 32px);overflow:auto;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);font-size:22px;z-index:5}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px;align-items:center}
+.detail .book{width:min(320px,100%);margin:10px auto 0}
+.info h2{font-size:clamp(36px,4.6vw,52px);margin:4px 0 8px}
+.info .price{font:600 24px Jost;margin:12px 0}
+.info ul{padding-left:18px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+.ok{color:var(--moss);min-height:30px}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(420px,100%);background:linear-gradient(color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg) 90%,transparent)),url(img/shell.jpg) center/cover;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.lines{flex:1;overflow:auto;padding:12px 20px}
+.line{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--soft);display:block}
+.rm{border:0;background:none;color:var(--red);min-height:44px}
+.drawer footer{padding:18px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;margin-bottom:12px}
+.empty{color:var(--soft);text-align:center;padding:40px 10px}
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:32px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form2 .f{grid-column:1/-1}
+.err{color:var(--red);min-height:24px}
+.note{font-size:14px;color:var(--soft)}
+.sum{background:linear-gradient(color-mix(in srgb,var(--oyster) 60%,transparent),color-mix(in srgb,var(--oyster) 60%,transparent)),url(img/mistrocks.jpg) center/cover;border-radius:16px;padding:24px;display:grid;gap:16px;align-content:center}
+.covers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.covers .book{width:84px}
+.thanks{padding:32px;display:grid;justify-items:center;text-align:center;background:linear-gradient(rgba(248,245,238,.9),rgba(248,245,238,.9)),url(img/shell.jpg) center/cover;color:#222;border-radius:18px}
+.thanks h2{color:#222}
+.house{position:relative;width:min(280px,76vw);aspect-ratio:3/4.2;margin:10px auto;cursor:pointer;perspective:900px}
+.house svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.door{position:absolute;top:36.5%;bottom:4%;width:37%;background:#f8f5ee;border:2.5px solid #222;transition:transform 1s cubic-bezier(.4,.1,.2,1);z-index:2}
+.door.l{left:13%;transform-origin:left}.door.r{right:13%;transform-origin:right}
+.door::after{content:"";position:absolute;top:50%;width:6px;height:6px;border:2px solid #222;border-radius:50%}
+.door.l::after{right:8px}.door.r::after{left:8px}
+.house.open .door.l{transform:rotateY(-105deg)}.house.open .door.r{transform:rotateY(105deg)}
+.rooms{position:absolute;top:37%;bottom:4.5%;left:13.5%;right:13.5%;display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:10%;align-content:start}
+.win{aspect-ratio:3/4;border:2.5px solid #222;border-radius:40% 40% 3px 3px;background:#fff;display:grid;place-items:center;font:italic 15px "Cormorant Garamond";transition:background .6s}
+.house.open .win.glow{background:#f6d98a}
+.thanks .msg{opacity:0;transition:opacity .6s .6s}
+.thanks.done .msg{opacity:1}
+/* pages */
+[hidden]{display:none!important}
+.page{min-height:calc(100svh - 60px)}
+nav a.l{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.5);font-weight:500;padding:6px 2px}
+nav a.l[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.welcome{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#1d1510;color:#fbf3e6;text-align:center}
+.wbg{position:absolute;inset:-4%;background:linear-gradient(rgba(25,15,8,.62),rgba(25,15,8,.78)),url(img/fawn-fur.jpg) center/cover;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.12) translateY(-1.5%)}}
+.wtxt{position:relative;padding:24px}
+.welcome h1{font:italic 400 clamp(84px,19vw,260px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;color:#fbf3e6;margin:0}
+.welcome h1 span{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(8px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.14s)}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.wby{font:500 clamp(14px,1.6vw,18px)/1 Jost,sans-serif;letter-spacing:.42em;text-transform:lowercase;margin:18px 0 34px;padding-left:.42em;opacity:0;animation:fade 1.2s 1.5s forwards;color:#f3ddb2}
+.wbtn{background:transparent!important;color:#fbf3e6!important;border:1px solid rgba(251,243,230,.7)!important;min-width:180px;letter-spacing:.3em;text-transform:lowercase;padding-left:calc(24px + .3em);opacity:0;animation:fade 1.2s 2s forwards;transition:background .3s,color .3s}
+.wbtn:hover{background:#fbf3e6!important;color:#2d2620!important}
+@keyframes fade{to{opacity:1}}
+#pg-shop{--im:url(img/oyster.jpg)}
+#pg-creator .about{min-height:calc(100svh - 60px);display:grid;align-items:center;background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 86%,transparent)),url(img/oyster.jpg) center/cover;color:var(--ink)}
+#pg-creator .about .it{color:var(--red)}
+#pg-creator .about .wrap{display:block;width:100%}
+#pg-creator .about .wrap>div{max-width:620px}
+#pg-creator .about h2{font-size:clamp(40px,5.4vw,64px)}
+#pg-creator .about .it{font-size:26px}
+.newswrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.signup form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.signup input{flex:1 1 220px;width:auto}
+.signup p{color:var(--soft)}
+.posts{display:grid;gap:20px}
+.posts article{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;background:color-mix(in srgb,var(--paper) 88%,transparent);border-radius:14px;padding:14px}
+.posts img{aspect-ratio:3/4;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 10px 16px -10px rgba(0,0,0,.5)}
+.posts h3{font-size:26px;margin:2px 0 4px}.posts p{margin:0}.posts .it{color:var(--moss);font-size:18px}
+footer .wrap{grid-template-columns:2fr 1fr!important}
+@media(max-width:700px){.newswrap{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr!important}nav a.l{display:inline!important;font-size:15px}nav .wrap{gap:10px;padding-left:14px!important;flex-wrap:nowrap;}.cartbtn .bl{display:none}.cartbtn{gap:6px}nav .logo{font-size:18px;white-space:nowrap}.cartbtn{padding:4px 12px;font-size:15px;min-height:40px;top:10px}}
+@media(max-width:860px){.hero .wrap,.about .wrap,.detail,.co{grid-template-columns:1fr}.inside .grid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.hero .wrap{min-height:0}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}.item h3{font-size:20px}.item .meta{font-size:13px;flex-direction:column;gap:0}.form2{grid-template-columns:1fr}nav a.l{display:none}.book .t b{font-size:22px}.book .t i{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.book.ws .t b{font-size:clamp(22px,2.8vw,33px);letter-spacing:.1em;font-weight:600}.book.ws .t i{font-weight:500}
+@media(max-width:600px){.book.ws .t b{font-size:17px;letter-spacing:.06em}}
+.book.sm.ws .t b{font-size:11px;letter-spacing:.04em}
+.grp{font:500 15px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:lowercase;color:var(--soft);text-align:center;margin:0 0 26px}
+.grp i{font:italic 400 18px "Cormorant Garamond",serif;letter-spacing:.06em}
+.shelf+.grp{margin-top:64px}
+.cap .xm{margin-left:6px;font:500 12px/1 Jost,sans-serif;letter-spacing:.08em;color:var(--red);vertical-align:middle;white-space:nowrap}
+.soon{color:var(--red);font-size:22px;margin-top:6px}
+@media(max-width:600px){.cap .xm{display:block;margin:4px 0 2px}}
+.grp .cs{display:block;margin-bottom:10px;font:500 12px/1 Jost,sans-serif;letter-spacing:.2em;color:var(--red)}
+</style>
+</head>
+<body>
+<div class="page" id="pg-welcome">
+ <div class="welcome">
+  <div class="wbg" aria-hidden="true"></div>
+  <div class="wtxt">
+   <h1 aria-label="welcome"><span style="--i:0">w</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">c</span><span style="--i:4">o</span><span style="--i:5">m</span><span style="--i:6">e</span></h1>
+   <p class="wby">to by heavenly</p>
+   <a class="btn wbtn" href="#shop">come in</a>
+  </div>
+ </div>
+</div>
+
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#">by heavenly</a>
+ <a class="l" href="#shop" data-r="shop">Shop</a><a class="l" href="#creator" data-r="creator">Creator</a><a class="l" href="#news" data-r="news">News</a>
+ 
+</div></nav>
+
+<main class="page veil" id="pg-shop">
+ <section class="band" id="shelf"><div class="wrap"><div id="grid"></div></div></section>
+</main>
+
+<main class="page" id="pg-creator">
+ <section class="band about"><div class="wrap">
+    <div>
+   <p class="it">Hi, I'm heavenly</p>
+   <h2>The creator of by heavenly</h2>
+   <p>I've always been drawn to bright, beautiful colors and to prints and patterns that make you look twice. I also love a good puzzle, the kind that wakes my brain up and keeps it busy.</p>
+   <p>I wanted both on my shelf: books that challenge my mind and look lovely while they wait for me. I couldn't find them, so I made them. Every by heavenly book is a little of each, a puzzle worth solving inside and a pattern worth showing off on the outside.</p>
+   <a class="btn" href="#shop" style="margin-top:10px">Shop the books</a>
+  </div>
+ </div></section>
+</main>
+
+<main class="page veil" id="pg-news">
+ <section class="band"><div class="wrap newswrap">
+  <div class="signup">
+   <h2>News</h2>
+   <p>Letters about new covers and restocks, about once a month.</p>
+   <form id="newsF"><input id="newsEmail" type="email" placeholder="you@example.com" aria-label="Email"><button class="btn">Join</button></form>
+   <p id="newsMsg" class="it" style="color:var(--moss)"></p>
+  </div>
+  <div class="posts">
+   <article><div><p class="it">coming soon</p><h3>Available on Amazon soon</h3><p>Every by heavenly sudoku and word search book is on its way to Amazon. Join the list to hear the moment they're ready.</p></div></article>
+  </div>
+ </div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <div><h3 style="font-size:30px;font-style:italic">by heavenly</h3><p><a href="#shop">Shop</a> · <a href="#creator">Creator</a> · <a href="#news">News</a></p></div>
+ <div><b>Say hello</b><p><a href="mailto:hello@umheavenly.com">hello@umheavenly.com</a><br>umheavenly.com<br>available on amazon soon</p></div>
+</div></footer>
+
+<div class="ov" id="bookOv" role="dialog" aria-modal="true" aria-label="Book details"><div class="sheet veil"><button class="x" data-close aria-label="Close">×</button><div class="detail" id="detail"></div></div></div>
+
+<script>
+{
+const BOOKS=[
+ {id:1,title:'sudoku',ed:'morpho wing',type:'gentle',price:14.99,img:'img/books/morpho.jpg',ink:'#b0bf5a',blurb:'Easy, calm grids for slow mornings and a warm drink.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:2,title:'sudoku',ed:'fawn',type:'gentle',price:14.99,img:'img/books/fawn.jpg',ink:'#f8efb2',blurb:'Soft-start puzzles that build up gently, page by page.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:3,title:'sudoku',ed:'zebra',type:'medium',price:14.99,img:'img/books/zebra.jpg',ink:'#ffffff',blurb:'A steady middle step for when the easy ones go too fast.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:4,title:'sudoku',ed:'crocodile',type:'tricky',price:14.99,img:'img/books/croc.jpg',ink:'#d1aca8',blurb:'Tough grids for long evenings and very sharp pencils.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:5,title:'sudoku',ed:'snow leopard',type:'medium',price:14.99,img:'img/books/snow-leopard.jpg',ink:'#330505',halo:'0 0 10px rgba(255,248,240,.9),0 0 3px rgba(255,248,240,.9)',blurb:'Medium puzzles with a quiet, watchful cover to keep you company.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:6,title:'sudoku',ed:'orchid',type:'gentle',price:14.99,img:'img/books/orchid.jpg',ink:'#14030a',halo:'0 0 12px rgba(255,240,236,.95),0 0 4px rgba(255,240,236,.95)',blurb:'Easy grids with a pretty cover, made for gifting.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:7,title:'word search',ed:'pearl shell',type:'word search',price:14.99,img:'img/books/ws-shell.jpg',ink:'#3a0a1c',halo:'0 1px 8px rgba(255,250,240,.85),0 0 2px rgba(255,250,240,.9)',blurb:'Gentle themed word hunts to sink into with a cup of tea.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:8,title:'word search',ed:'feather',type:'word search',price:14.99,img:'img/books/ws-feathers.jpg',ink:'#ffe9a8',halo:'0 1px 8px rgba(0,0,0,.55)',blurb:'Bright, bold word hunts for birds, skies and everything that flies.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:9,title:'word search',ed:'ink bloom',type:'word search',price:14.99,img:'img/books/ws-inkbloom.jpg',ink:'#ffffff',halo:'0 1px 8px rgba(0,0,0,.55)',blurb:'Garden words, flower names and colours tucked into every grid.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:10,title:'word search',ed:'oyster',type:'word search',price:14.99,img:'img/books/ws-oyster.jpg',ink:'#7a0019',halo:'0 1px 8px rgba(255,250,240,.85),0 0 2px rgba(255,250,240,.9)',blurb:'Seaside words, shells and tide pools for calm afternoons.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:11,title:'word search',ed:'mossy tide',type:'word search',price:14.99,img:'img/books/ws-mossrocks.jpg',ink:'#8a1c0e',halo:'0 1px 8px rgba(255,250,240,.85),0 0 2px rgba(255,250,240,.9)',blurb:'Woodland and shoreline words for slow, misty mornings.',facts:['200 puzzles, answers in the back','Glossy cover']},
+ {id:12,title:'word search',ed:'blue hour',type:'word search',price:14.99,img:'img/books/ws-mistrocks.jpg',ink:'#14185e',halo:'0 1px 8px rgba(255,250,240,.85),0 0 2px rgba(255,250,240,.9)',blurb:'Night sky, dreams and quiet words for winding down before bed.',facts:['200 puzzles, answers in the back','Glossy cover']}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2).replace('.00','');
+const lite=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>140};
+const book=(b,cls='',i=0)=>`<div class="book ${cls} ${b.title==='word search'?'ws':''}" style="background-image:url(${b.img});color:${b.ink};--i:${i}"><div class="t"><b>${b.title}</b><i>by heavenly</i></div></div>`;
+
+/* hero + shelf */
+const drawGrid=()=>{$('#grid').innerHTML=['sudoku','word search'].map(t=>`<h2 class="grp"><span class="cs">coming soon</span>${t} <i>by heavenly</i></h2><div class="shelf">${BOOKS.filter(b=>b.title===t).map((b,i)=>`<button class="item" data-id="${b.id}" aria-label="${b.title}, ${b.ed} edition">${book(b,'bob',i)}<div class="shadow" style="--i:${i}"></div><div class="cap"><h3>${b.title} <span class="xm">${b.title==='sudoku'?'christmas 2026':'new year\'s eve 2026'}</span></h3><div class="meta"><span>${b.ed}${b.title==='sudoku'?' · '+b.type:''}</span><b>${money(b.price)}</b></div></div></button>`).join('')}</div>`).join('')};
+drawGrid();
+
+/* detail */
+let qty=1;
+const openBook=id=>{const b=BOOKS.find(x=>x.id==id);qty=1;
+ $('#detail').innerHTML=`<div>${book(b,'bob')}<div class="shadow"></div></div>
+ <div class="info"><p class="it" style="color:var(--moss)">${b.ed} edition${b.title==='sudoku'?' · '+b.type:''}</p><h2>${b.title}</h2><p>${b.blurb}</p><ul>${b.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+ <div class="price">${money(b.price)}</div>
+ <p class="it soon">available on amazon soon</p></div>`;
+ $('#bookOv').classList.add('on');$('#bookOv .x').focus();
+};
+$('#grid').addEventListener('click',e=>{const it=e.target.closest('.item');if(it)openBook(it.dataset.id)});
+
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.classList.contains('ov'))document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))}});
+$('#newsF').onsubmit=e=>{e.preventDefault();$('#newsMsg').textContent=/^\S+@\S+\.\S+$/.test($('#newsEmail').value)?'you\'re on the list, thank you':'that email doesn\'t look quite right'};
+
+const PAGES=['welcome','shop','creator','news'];
+const route=()=>{const h=location.hash.slice(1);const pg=PAGES.includes(h)?h:'welcome';
+ PAGES.forEach(p=>$('#pg-'+p).hidden=p!==pg);
+ const w=pg==='welcome';$('#nav').hidden=w;$('footer').hidden=w;
+ document.querySelectorAll('nav a.l').forEach(a=>a.setAttribute('aria-current',a.dataset.r===pg?'page':'false'));
+ window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
