@@ -652,6 +652,7 @@ document.querySelectorAll('.clipcard').forEach(card=>{const list=CLIPS[card.data
 (()=>{let d=null,skip=false;
  const set=(o,ry,rx)=>{o.dataset.ry=ry;o.dataset.rx=rx;o.style.setProperty('--ry',ry+'deg');o.style.setProperty('--rx',rx+'deg')};
  document.addEventListener('pointerdown',e=>{const bk=e.target.closest('.book.real');if(!bk||e.button>0)return;const o=bk.querySelector('.obj');
+  document.querySelectorAll('.book.real .obj[data-ry]').forEach(x=>{if(x!==o){x.style.transition='';delete x.dataset.ry;delete x.dataset.rx;x.style.removeProperty('--ry');x.style.removeProperty('--rx')}});
   d={o,x:e.clientX,y:e.clientY,ry:+(o.dataset.ry??22),rx:+(o.dataset.rx??4),moved:false};o.style.transition='none'});
  document.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>4)d.moved=true;
   if(d.moved)set(d.o,Math.round(d.ry+dx*.7),Math.max(-85,Math.min(85,Math.round(d.rx-dy*.5))))});
