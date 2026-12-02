@@ -373,7 +373,7 @@ footer{margin-top:0!important;padding:20px clamp(16px,4vw,48px)!important}
 .smain>.sgal{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 52px!important}
 .smain>.sgal img{aspect-ratio:4/5!important}
 .smain>.bshelf.six{padding:28px 28px 22px}
-.minis6{gap:26px!important;max-width:430px;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.minis6{gap:20px!important;max-width:760px;grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .sside{gap:0!important}
 .thumbs4{gap:10px!important}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr!important;grid-template-areas:"main" "sl" "sr"!important;gap:44px!important}.smain>.callout{margin-bottom:40px!important}.smain>.icons,.smain>.sgal{margin-bottom:40px!important}.smain>.sgal{gap:10px}.minis6{gap:8px!important}.smain>.icons{gap:10px!important}.smain>.icons .ic{height:56px}.smain>.bshelf.six{padding:20px 14px 16px}}
@@ -549,7 +549,7 @@ const money=n=>'$'+n.toFixed(2).replace('.00','');
 const tag=b=>b.title==='sudoku'?'<span class="pill">christmas 2026</span>':'<span class="pill n">new year\'s eve 2026</span>';
 const card=(b,i)=>`<button class="card" data-id="${b.id}" aria-label="${b.title}, ${b.ed} edition"><div class="stage">${book(b,'bob',i)}<div class="shadow" style="--i:${i}"></div></div><div class="cap"><b class="serif">${b.ed}</b><span>${b.title==='sudoku'?b.type+' · ':''}${money(b.price)}</span></div></button>`;
 
-$('#minis6').innerHTML=['orchid','crocodile','zebra'].map(e=>BOOKS.find(b=>b.ed===e)).map((b,i)=>book(b,'bob',i)).join('');
+$('#minis6').innerHTML=['orchid','crocodile','zebra','dove','abalone','seashell'].map(e=>BOOKS.find(b=>b.ed===e)).map((b,i)=>book(b,'bob',i)).join('');
 
 $('#cbooks').innerHTML=[BOOKS.find(b=>b.ed==='snow leopard'),BOOKS.find(b=>b.ed==='seashell')].map((b,i)=>`<button class="card" data-id="${b.id}" aria-label="${b.title}, ${b.ed} edition"><div class="stage">${book(b,'bob',i)}<div class="shadow" style="--i:${i}"></div></div><div class="cap"><b class="serif">${b.ed}</b><span>${b.title}</span></div></button>`).join('');
 const ORDER=['orchid','crocodile','zebra','morpho wing','fawn','snow leopard'];
