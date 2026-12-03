@@ -507,11 +507,7 @@ footer{margin-top:0!important;padding:20px clamp(16px,4vw,48px)!important}
   <div class="page">
    <div class="ico star"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 4c2.2 0 3.6 1.3 4.6 3.4l5.6 11.6 12.6 1.9c4.6.7 6.2 5 2.9 8.2l-9.2 8.9 2.2 12.7c.8 4.6-3 7.3-7 5.1L32 49.8l-11.3 6c-4 2.2-7.8-.5-7-5.1l2.2-12.7-9.2-8.9c-3.3-3.2-1.7-7.5 2.9-8.2l12.6-1.9 5.6-11.6C28.4 5.3 29.8 4 32 4z" fill="#f6d77a"/><path d="M32 10c-1 0-1.6.7-2.1 1.7l-4.6 9.6" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="25" cy="35" r="3" fill="#f2a7b8" opacity=".7"/><circle cx="39" cy="35" r="3" fill="#f2a7b8" opacity=".7"/><circle cx="27.5" cy="30.5" r="1.7" fill="#5b4a3a"/><circle cx="36.5" cy="30.5" r="1.7" fill="#5b4a3a"/><path d="M30 35.5q2 2 4 0" stroke="#5b4a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
    <h1>news</h1>
-   <form class="nl" id="nl" novalidate>
-    <div class="nl-t"><b>join the newsletter ♡</b><span>release-day notes, new covers and little updates. no spam, ever.</span></div>
-    <div class="nl-f"><input type="email" name="fields[email]" placeholder="your email" aria-label="your email" required autocomplete="email"><button type="submit">join</button></div>
-    <p class="nl-m" id="nlm" role="status"></p>
-   </form>
+   <div class="callout">newsletter coming soon ♡ sign-ups will open here soon, so check back for launch news</div>
    <div class="two">
     <div class="box"><span class="tab">release dates</span><div class="big">coming to amazon</div><ul class="rels" id="rels"></ul></div>
     <div class="logo-card" role="img" aria-label="umheavenly.com logo">
@@ -572,15 +568,6 @@ $('#cbooks').innerHTML=[BOOKS.find(b=>b.ed==='snow leopard'),BOOKS.find(b=>b.ed=
 const ORDER=['orchid','crocodile','zebra','morpho wing','fawn','snow leopard'];
 $('#g-sudoku').innerHTML=ORDER.map(e=>BOOKS.find(b=>b.ed===e)).map(card).join('');
 $('#g-ws').innerHTML=BOOKS.filter(b=>b.title==='word search').map(card).join('');
-/* newsletter signup -> MailerLite */
-document.getElementById('nl').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('nlm'),btn=f.querySelector('button'),em=f.querySelector('input').value.trim();
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='please enter a valid email ♡';return}
- btn.disabled=true;m.textContent='joining…';
- const fd=new FormData();fd.append('fields[email]',em);fd.append('ml-submit','1');fd.append('anticsrf','true');
- try{const r=await fetch('https://assets.mailerlite.com/jsonp/2133606/forms/205792590878999709/subscribe',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.success!==false){f.querySelector('.nl-f').style.display='none';m.textContent='almost there! check your inbox to confirm your email ♡'}
-  else{m.textContent='hmm, that didn\'t work. please try again in a moment.';btn.disabled=false}}
- catch(err){m.textContent='hmm, that didn\'t work. please try again in a moment.';btn.disabled=false}});
 
 {const g={};BOOKS.forEach(b=>{(g[b.rel]=g[b.rel]||[]).push(b)});
  document.getElementById('rels').innerHTML=Object.keys(g).sort().map(k=>{const L=['orchid','crocodile','zebra','morpho wing','fawn','snow leopard','dove','abalone','seashell','red fox','feather','silver fox'];g[k].sort((x,y)=>L.indexOf(x.ed)-L.indexOf(y.ed));const b0=g[k][0];return `<li><b>${relTxt(b0)}</b><span>${g[k].map(b=>b.ed).join(' & ')} · ${b0.title}</span></li>`}).join('')}
