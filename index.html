@@ -417,7 +417,10 @@ footer{margin-top:0!important;padding:20px clamp(16px,4vw,48px)!important}
 .proj .ptog button{font:11px var(--mono);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;color:#55514b;min-height:30px}
 .proj .ptog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .proj .pvw{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;background:#f6f1f3;width:100%;aspect-ratio:16/9}
-.proj .pvw.m{width:min(300px,78%);aspect-ratio:390/844}
+.proj .pvw.m{width:min(290px,76%);aspect-ratio:390/844;box-sizing:content-box;border:11px solid #1d1d1f;border-radius:46px;background:#f3f3f6;aspect-ratio:auto;padding-top:34px;box-shadow:0 0 0 2px #3a3a3c,0 18px 40px -12px rgba(0,0,0,.35);overflow:visible}
+.proj .pvw.m video{height:auto;aspect-ratio:390/844;border-radius:0 0 35px 35px}
+.proj .pvw.m:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:30%;height:20px;background:#1d1d1f;border-radius:999px;z-index:2}
+.proj .pvw.m:after{content:"";position:absolute;right:-14px;top:22%;width:3px;height:60px;background:#3a3a3c;border-radius:0 3px 3px 0}
 .proj video{display:block;width:100%;height:100%;object-fit:contain}
 .proj .pinfo{display:grid;gap:6px;text-align:center;justify-items:center}
 .proj .pinfo b{font:italic 500 26px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
