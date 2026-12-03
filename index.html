@@ -411,6 +411,19 @@ footer{margin-top:0!important;padding:20px clamp(16px,4vw,48px)!important}
 .nl-f input:focus{outline:2px solid #f3c5d2;border-color:#f3c5d2}
 .nl-f button{font:13px "IBM Plex Mono",monospace;padding:10px 20px;border:0;border-radius:8px;background:#37352f;color:#fff;cursor:pointer}.nl-f button:disabled{opacity:.6}
 .nl-m{margin:8px 0 0;font:12px "IBM Plex Mono",monospace;color:#c0587a;min-height:1em}
+.projbar{margin-top:22px!important}
+.proj{display:grid;gap:12px;margin-top:14px}
+.proj .ptog{display:flex;gap:6px;justify-content:center}
+.proj .ptog button{font:11px var(--mono);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;color:#55514b;min-height:30px}
+.proj .ptog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.proj .pvw{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;background:#f6f1f3;box-shadow:0 0 22px rgba(240,160,185,.55);width:100%;aspect-ratio:16/9}
+.proj .pvw.m{width:min(300px,78%);aspect-ratio:390/844}
+.proj video{display:block;width:100%;height:100%;object-fit:contain}
+.proj .pinfo{display:grid;gap:6px;text-align:center;justify-items:center}
+.proj .pinfo b{font:italic 500 26px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.proj .pinfo span{font:12.5px/1.5 var(--mono);color:#55514b;max-width:46ch}
+.proj .pinfo a{font:12px var(--mono);color:#fff;background:var(--ink);border-radius:999px;padding:8px 18px;text-decoration:none;margin-top:4px}
+.proj .pinfo a:hover{opacity:.85}
 </style>
 </head>
 <body>
@@ -442,6 +455,12 @@ footer{margin-top:0!important;padding:20px clamp(16px,4vw,48px)!important}
       <span class="arrow"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8h42M36 2l8 6-8 6"/></svg></span>
       <span class="cta">checkout my books</span>
      </a>
+     <div class="bar s projbar">my projects</div>
+     <div class="proj" id="proj">
+      <div class="ptog" role="group" aria-label="preview size"><button type="button" data-v="pc">pc</button><button type="button" data-v="mobile">mobile</button></div>
+      <div class="pvw" id="pvw"><video muted loop playsinline autoplay preload="metadata" aria-label="how to use sendmycard.xyz"></video></div>
+      <div class="pinfo"><b>sendmycard.xyz</b><span>3D greeting cards you send as a link. pick a card, decorate it, tape a gift card inside, wrap it, and they unwrap it on their phone.</span><a href="https://sendmycard.xyz" target="_blank" rel="noopener">make a card ↗</a></div>
+     </div>
     </div>
     <aside class="sside sl">
      
@@ -653,6 +672,12 @@ const fresh=(key,n)=>{let last=-1;try{last=+(localStorage.getItem(key)??-1)}catc
   wg.addEventListener('pointerup', () => { if (!start) return; if (dragged) { finish(line); start = null; } });
 })();
 
+
+/* my projects: sendmycard.xyz preview */
+(()=>{const P={pc:['clips/smc_pc.mp4','clips/smc_pc.jpg'],mobile:['clips/smc_mobile.mp4','clips/smc_mobile.jpg']};
+ const box=document.getElementById('pvw');if(!box)return;const v=box.querySelector('video'),bs=document.querySelectorAll('#proj .ptog button');
+ const show=k=>{box.classList.toggle('m',k==='mobile');v.poster=P[k][1];v.src=P[k][0];bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));v.play().catch(()=>{})};
+ bs.forEach(b=>b.onclick=()=>show(b.dataset.v));show(matchMedia('(max-width:700px)').matches?'mobile':'pc')})();
 const CLIPS={val:[{src:'clips/val1.mp4',poster:'clips/val1.jpg',t:'valorant'},{src:'clips/val2.mp4',poster:'clips/val2.jpg',t:'valorant'},{src:'clips/val3.mp4',poster:'clips/val3.jpg',t:'valorant'},{src:'clips/val4.mp4',poster:'clips/val4.jpg',t:'valorant'},{src:'clips/val5.mp4',poster:'clips/val5.jpg',t:'valorant'},{src:'clips/val6.mp4',poster:'clips/val6.jpg',t:'valorant'},{src:'clips/val7.mp4',poster:'clips/val7.jpg',t:'valorant'}],fortnite:[{src:'clips/fn1.mp4',poster:'clips/fn1.jpg',t:'fortnite'},{src:'clips/fn2.mp4',poster:'clips/fn2.jpg',t:'fortnite'},{src:'clips/fn3.mp4',poster:'clips/fn3.jpg',t:'fortnite'}]};
 document.querySelectorAll('.clipcard').forEach(card=>{const list=CLIPS[card.dataset.set]||[];if(!list.length){card.hidden=true;return}
  const PER=4,slots=[...list.map((c,i)=>({c,i})),{tw:1}];const pages=Math.ceil(slots.length/PER);let cur=0,pg=0;
