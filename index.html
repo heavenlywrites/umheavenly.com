@@ -453,6 +453,7 @@ footer{margin-top:0!important;padding:20px clamp(16px,4vw,48px)!important}
 .pj .pinfo span{font:12px/1.5 var(--mono);color:#55514b}
 .pj .pinfo a{font:12px var(--mono);color:#fff;background:var(--ink);border-radius:999px;padding:7px 16px;text-decoration:none;margin-top:4px}
 .pj .pinfo a:hover{opacity:.85}
+.pj .phone.raw{border:0;padding:0;background:none;box-shadow:none;width:170px}.pj .phone.raw:before{display:none}.pj .phone.raw video{aspect-ratio:300/578;border-radius:0}
 .pj .ptag{font:11.5px var(--mono);font-style:normal;color:#9b9a97;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-top:4px}
 @media(max-width:760px){.pj{grid-template-columns:1fr}.pj .side{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center}.pj .pinfo{justify-items:start}.pj .phone{width:120px}}
 .amz{display:inline-block;font:12.5px var(--mono);color:#fff;background:var(--ink);border-radius:999px;padding:8px 18px;text-decoration:none;margin-top:4px}
@@ -747,13 +748,17 @@ document.querySelectorAll('.clipcard').forEach(card=>{const list=CLIPS[card.data
 
 /* projects */
 (()=>{const P=[
- {name:'sendmycard.xyz',url:'https://sendmycard.xyz',d:'3d greeting cards you make in the browser and send as a link',cta:'make a card',pc:'smc_pc',m:'smc_mobile'},
- {name:'obsessing.lol',url:'https://obsessing.lol',d:'my little socials page, all my links in one place',cta:'visit',pc:'obs_pc',m:'obs_mobile'},
+ {name:'sendmycard.xyz',d:'3d greeting cards you make in the browser and send as a link',pc:'smc_pc',m:'smc_mobile'},
+ {name:'Dear Planner',d:'a planner app where you build your own planners, with to-dos, money, health and journal pages',pc:'dear_pc',m:'dear_mobile',raw:1,tag:'iphone, ipad & mac ⋆ summer 2027'},
+ {name:'Dear Planner island',d:'a little island at the top of your mac with your day, your to-dos and what\'s playing',pc:'island_pc',tag:'mac app'},
+ {name:'Booktier',d:'a reading site to track your books, rate them, fill your bookshelf and join book clubs',pc:'bt_pc',m:'bt_mobile',raw:1,tag:'coming winter 2027'},
+ {name:'Bite My Swag',d:'trade your playlists as collectible cards with people who listen like you',pc:'bms_pc',m:'bms_mobile',tag:'web game'},
+ {name:'obsessing.lol',d:'my little socials page, all my links in one place',pc:'obs_pc',m:'obs_mobile'},
  {name:'heavenly',d:'a desktop browser i made for windows, with photo heart bookmarks and a frame that changes with every site',pc:'hb_pc',tag:'desktop app ⋆ windows'}];
  const el=document.getElementById('plist');if(!el)return;
  el.innerHTML=P.map(p=>`<article class="pj"><div class="pvw"><video muted loop playsinline autoplay preload="metadata" poster="clips/${p.pc}.jpg" src="clips/${p.pc}.mp4" aria-label="${p.name} on a computer"></video></div>
-  <div class="side">${p.m?`<div class="phone"><video muted loop playsinline autoplay preload="metadata" poster="clips/${p.m}.jpg" src="clips/${p.m}.mp4" aria-label="${p.name} on a phone"></video></div>`:''}
-  <div class="pinfo"><b>${p.name}</b><span>${p.d}</span>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.cta} ↗</a>`:`<em class="ptag">${p.tag}</em>`}</div></div></article>`).join('')})();
+  <div class="side">${p.m?`<div class="phone${p.raw?' raw':''}"><video muted loop playsinline autoplay preload="metadata" poster="clips/${p.m}.jpg" src="clips/${p.m}.mp4" aria-label="${p.name} on a phone"></video></div>`:''}
+  <div class="pinfo"><b>${p.name}</b><span>${p.d}</span>${p.tag?`<em class="ptag">${p.tag}</em>`:''}</div></div></article>`).join('')})();
 
 /* drag to turn the books */
 (()=>{let d=null,skip=false;
