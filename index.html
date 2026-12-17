@@ -519,6 +519,10 @@ html.dark .feat{background:#161618;border-color:var(--line)}
 a.bkc .bst{color:#c24a6a}
 .bks{margin-bottom:0}
 .bks.still .bkrow{display:flex;gap:14px;padding:0 18px}
+.mq .mqr{animation:none!important;will-change:transform;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.mq .mqr.drag{cursor:grabbing}
+.mq .tile img{pointer-events:none;-webkit-user-drag:none}
+.zmsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -557,8 +561,8 @@ a.bkc .bst{color:#c24a6a}
     <div class="spl" id="playlist"><h2>Playlist</h2><iframe src="https://open.spotify.com/embed/playlist/7wBQwaLTlw8X6ymxcEE72W?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="heavenly's playlist on Spotify"></iframe></div>
     <div class="bw" id="brainwork">
       <div class="bwg">
-        <div class="bwc"><div class="bwh"><b>Sudoku</b><span id="sinfo">puzzle one · Volume 1</span></div><div class="zsg" id="sg"></div><div class="zpad" id="pad"></div><p class="zmsg" id="smsg">Tap a square, then a number.</p></div>
-        <div class="bwc"><div class="bwh"><b>Word Search</b><span id="winfo">self care sunday</span></div><div class="zwg" id="wg"></div><div class="zwl" id="wl"></div><p class="zmsg" id="wmsg">Drag across a word, or tap its first and last letter.</p></div>
+        <div class="bwc"><div class="bwh"><b>Sudoku</b><span id="sinfo">puzzle one · Volume 1</span></div><div class="zsg" id="sg"></div><div class="zpad" id="pad"></div><p class="zmsg" id="smsg"></p></div>
+        <div class="bwc"><div class="bwh"><b>Word Search</b><span id="winfo">self care sunday</span></div><div class="zwg" id="wg"></div><div class="zwl" id="wl"></div><p class="zmsg" id="wmsg"></p></div>
       </div>
     </div>
 
@@ -1140,7 +1144,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) docu
       b.classList.toggle('zm', !!v && i !== sel && b.textContent === v); }); };
   const put = n => { if (sel < 0 || G[sel] !== '0') return; const b = cells[sel]; b.textContent = n || ''; b.classList.toggle('bad', !!n && n !== S[sel]); paint();
     const done = cells.every((b, i) => b.textContent === S[i]);
-    msg.textContent = done ? 'Solved ♥ That’s puzzle ' + PK[1] + ' from Volume ' + PK[0] + '.' : (n && n !== S[sel] ? 'Not quite, try another number.' : 'Tap a square, then a number.'); msg.classList.toggle('win', done); };
+    msg.textContent = done ? 'Solved ♥ That’s puzzle ' + PK[1] + ' from Volume ' + PK[0] + '.' : (n && n !== S[sel] ? 'Not quite, try another number.' : ''); msg.classList.toggle('win', done); };
   for (const n of ['1','2','3','4','5','6','7','8','9','⌫']) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-label', n === '⌫' ? 'erase' : n); b.addEventListener('click', () => put(n === '⌫' ? '' : n)); pad.append(b); }
   sg.addEventListener('keydown', e => { if (/^[1-9]$/.test(e.key)) put(e.key); else if (e.key === 'Backspace' || e.key === 'Delete') put(''); });
 })();
@@ -1297,6 +1301,38 @@ th.onclick = () => { const d = document.documentElement.classList.toggle('dark')
   });
   const v = document.getElementById('fvid');
   if (v) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+})();
+</script>
+
+<script>
+/* project strip: drifts on its own, and you can swipe or drag it left and right */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#mq .mqr').forEach((row, i) => {
+    const speed = (i ? -1 : 1) * 0.45; // px per frame at 60fps, rows go opposite ways
+    let x = 0, half = 0, drag = null, moved = 0, last = performance.now(), hold = 0;
+    const measure = () => { half = row.scrollWidth / 2; };
+    measure(); addEventListener('resize', measure); addEventListener('load', measure);
+    const wrap = () => { if (half) { x %= half; if (x > 0) x -= half; } };
+    if (i) x = -half / 3;
+    const tick = now => {
+      const dt = Math.min(48, now - last) / 16.7; last = now;
+      if (!drag && !still && now > hold) x -= speed * dt;
+      wrap(); row.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    row.addEventListener('pointerdown', e => { drag = { sx: e.clientX, sy: e.clientY, x0: x, id: e.pointerId }; moved = 0; });
+    addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.sx;
+      if (Math.abs(dx) > 6 && !row.classList.contains('drag')) { row.classList.add('drag'); try { row.setPointerCapture(e.pointerId); } catch (_) {} }
+      moved = Math.max(moved, Math.abs(dx)); x = drag.x0 + dx;
+    });
+    const end = () => { if (!drag) return; drag = null; row.classList.remove('drag'); hold = performance.now() + 1800; };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    row.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } moved = 0; }, true);
+  });
 })();
 </script>
 </body>
