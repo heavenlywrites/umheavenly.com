@@ -548,6 +548,8 @@ a.bkc .bst{color:#c24a6a}
 .rb .rtp,.rb .rbt{left:.6cqw;width:calc(100% - 1.2cqw);top:calc(50% - 4.5cqw);height:9cqw;background:repeating-linear-gradient(180deg,#fbf8f2 0 .5px,#e9e3d8 .5px 1.2px)}
 .rb .rtp{transform:rotateX(90deg) translateZ(74.4cqw)}
 .rb .rbt{transform:rotateX(-90deg) translateZ(74.4cqw)}
+.tile{height:210px}.tile.w{width:336px}
+@media (max-width:700px){.tile{height:172px}.tile.w{width:275px}}
 </style>
 </head>
 <body>
@@ -571,7 +573,7 @@ a.bkc .bst{color:#c24a6a}
   <section class="sec" id="work">
     <div class="sh"><h2>Things I make</h2><button class="see" id="seeall" type="button">See all</button></div>
     <a class="feat" href="https://oomfstree.com" target="_blank" rel="noopener" aria-label="oomfstree.com">
-      <div class="fv"><video id="fvid" muted playsinline loop autoplay preload="auto" poster="vid/oomfstree.jpg"><source src="vid/oomfstree.mp4" type="video/mp4"></video></div>
+      <div class="fv"><video id="fvid" muted playsinline autoplay preload="auto" poster="vid/oomfstree.jpg"><source src="vid/oomfstree.mp4" type="video/mp4"></video></div>
       <div class="ft"><span class="chip">Featured</span><b>oomfstree.com</b><p>Make a Christmas tree, share the link, and your X followers add themselves to it as ornaments. People have been posting their trees all over X.</p>
       <div class="fs"><span><b>133,446</b> visitors</span><span><b>11,481</b> trees</span></div><small>as of Dec 17</small></div></a>
     
@@ -1319,7 +1321,20 @@ th.onclick = () => { const d = document.documentElement.classList.toggle('dark')
     b.querySelector('.bst').textContent = b.tagName === 'A' ? 'Buy on Amazon' : now >= out ? 'Out now on Amazon' : 'Out ' + M[m - 1] + ' ' + d;
   });
   const v = document.getElementById('fvid');
-  if (v) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+  if (v) {
+    let vis = true, last = 0, lastT = -1;
+    const go = () => { if (vis) v.play().catch(() => {}); };
+    /* restart by hand: Safari can freeze on the last frame with loop */
+    v.addEventListener('ended', () => { v.currentTime = 0; go(); });
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; vis ? go() : v.pause(); })).observe(v);
+    /* if it stops moving while on screen, nudge it */
+    setInterval(() => {
+      if (!vis || v.paused && v.readyState < 2) { lastT = v.currentTime; return; }
+      if (v.currentTime === lastT) { if (v.duration && v.currentTime > v.duration - .3) v.currentTime = 0; go(); }
+      lastT = v.currentTime;
+    }, 2000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
+  }
 })();
 </script>
 
