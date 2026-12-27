@@ -62,7 +62,7 @@ img{display:block}
 .face em{position:absolute;left:0;right:0;top:84px;text-align:center;font:600 9px var(--sans);letter-spacing:.12em;color:#c98aa2;font-style:normal}
 .ws{display:flex;align-items:center;gap:16px;padding:18px 20px;width:100%}
 .ws .mv{flex:none;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,transparent 0 33%,rgba(255,255,255,.06) 34%,transparent 35%),repeating-radial-gradient(circle,#111 0 1.2px,#1f1f22 1.2px 2.2px);position:relative;box-shadow:0 8px 16px -6px rgba(0,0,0,.5);animation:spin 2.4s linear infinite;animation-play-state:paused}
-.ws .mv:after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--wlab,#e891b4);box-shadow:inset 0 0 0 2px rgba(0,0,0,.1)}
+.ws .mv:after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--wart,none) center/cover,var(--wlab,#e891b4);box-shadow:inset 0 0 0 2px rgba(0,0,0,.1)}
 body.spinning .ws .mv{animation-play-state:running}
 .ws small{display:block;font-size:11px;font-weight:600;color:var(--rose);text-transform:uppercase;letter-spacing:.08em}
 .ws b{display:block;font-size:17px;margin-top:4px;line-height:1.2}
@@ -282,72 +282,99 @@ body.spinning .ws .eq i{animation:eq .9s ease-in-out infinite}
 .zmsg.win{color:#a83a68;font-weight:500}
 
 /* ---------- now spinning: turntable + record shelf ---------- */
-.spin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:22px;min-height:100%;background:linear-gradient(180deg,#f7efe9,#efe2da)}
+.spin{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:22px;min-height:100%;background:radial-gradient(120% 80% at 30% 0%,#fff6f9,#f6e4ea 70%,#efd8e0)}
 .ttcol{display:flex;flex-direction:column;gap:14px;min-width:0}
-.ttw{position:relative;width:100%;aspect-ratio:480/400}
-.tt{position:absolute;left:0;top:0;width:480px;height:400px;transform-origin:0 0}
-.plinth{position:absolute;inset:0 0 10px;border-radius:16px;
-  background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 6%,transparent 94%,rgba(0,0,0,.22)),linear-gradient(180deg,rgba(255,255,255,.12),transparent 20%,transparent 85%,rgba(0,0,0,.2)),
-  repeating-linear-gradient(91deg,#6e4128 0 2px,#7b4b2f 2px 6px,#734530 6px 9px,#82512f 9px 15px,#6a3e27 15px 17px),#76472c;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 4px rgba(0,0,0,.35),0 34px 40px -22px rgba(70,35,20,.7),0 6px 0 #4c2a18}
-.plinth:after{content:"";position:absolute;inset:0;border-radius:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='3'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .05  0 0 0 .35 0'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>");mix-blend-mode:multiply;opacity:.8}
-.plate{position:absolute;left:14px;top:14px;right:14px;bottom:24px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(0,0,0,.08));box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08)}
-.foot{position:absolute;bottom:0;width:46px;height:12px;border-radius:0 0 8px 8px;background:linear-gradient(#2a2a2a,#111)}
-.platter{position:absolute;left:30px;top:24px;width:300px;height:300px;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,#cfcfd4 0 1.6deg,#9a9aa2 1.6deg 3.2deg);box-shadow:0 10px 16px -6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.4)}
-.platter:before{content:"";position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 20deg,#e9e9ee,#9d9da5,#f4f4f8,#8f8f97,#e6e6eb,#a3a3ab,#e9e9ee)}
-.mat{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,#2b2b2e 0 6%,#19191b 7%);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
-.vinyl{position:absolute;inset:14px;border-radius:50%;opacity:0;transition:opacity .2s}
-.vinyl .grooves{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 33%,rgba(255,255,255,.05) 33.5%,transparent 34.5%,transparent 96%,rgba(255,255,255,.08) 97%,transparent 98%),repeating-radial-gradient(circle,#0d0d0e 0 1.2px,#1b1b1d 1.2px 2.1px);box-shadow:0 0 0 1px #000}
-.vinyl .lab{position:absolute;inset:34%;border-radius:50%;background:var(--lab,#e891b4);display:grid;place-items:center;text-align:center;color:var(--labt,#fff);padding:10%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)}
-.vinyl .lab b{font:700 9px/1.1 var(--sans);display:block;max-height:2.3em;overflow:hidden}
-.vinyl .lab small{font:500 6.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.vinyl .rot{position:absolute;inset:0;animation:spin 1.8s linear infinite;animation-play-state:paused}
-.sheen{position:absolute;inset:14px;border-radius:50%;pointer-events:none;background:conic-gradient(from 40deg,transparent 0 6%,rgba(255,255,255,.16) 11%,transparent 17%,transparent 50%,rgba(255,255,255,.12) 61%,transparent 67%);-webkit-mask:radial-gradient(circle,transparent 0 34%,#000 35%);mask:radial-gradient(circle,transparent 0 34%,#000 35%);opacity:0;transition:opacity .3s}
+.ttw{position:relative;width:100%;aspect-ratio:480/372}
+.tt{position:absolute;left:0;top:0;width:480px;height:372px;transform-origin:0 0}
+.tshadow{position:absolute;left:24px;right:24px;bottom:-4px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(80,30,40,.45),transparent);filter:blur(6px)}
+.d3{position:absolute;left:0;top:-42px;width:480px;height:360px;transform-style:preserve-3d;transform:perspective(1500px) rotateX(26deg);transform-origin:50% 100%}
+.top{position:absolute;inset:0;border-radius:14px;overflow:hidden;
+  background:linear-gradient(100deg,rgba(255,255,255,.16),transparent 30%,transparent 60%,rgba(255,255,255,.06) 75%,transparent 85%),
+  linear-gradient(90deg,rgba(0,0,0,.2),transparent 7%,transparent 93%,rgba(0,0,0,.24)),
+  repeating-linear-gradient(90.6deg,#5e3420 0 2px,#6c3d25 2px 5px,#643822 5px 9px,#774528 9px 14px,#5a321f 14px 16px,#6e3f26 16px 23px),#663a23;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18)}
+.top:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='360'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .18  0 0 0 0 .08  0 0 0 0 .03  0 0 0 .55 0'/></filter><rect width='480' height='360' filter='url(%23g)'/></svg>");mix-blend-mode:multiply;opacity:.9}
+.top:after{content:"";position:absolute;inset:10px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.08)}
+.fface{position:absolute;left:0;right:0;top:100%;height:36px;transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 10px 10px;
+  background:linear-gradient(180deg,#3d2214,#2c180e),repeating-linear-gradient(90deg,#4a2a19 0 3px,#3b2113 3px 8px)}
+.fface:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#9a9aa2,#f2f2f6,#8d8d95)}
+.hinge{position:absolute;top:-2px;width:46px;height:9px;border-radius:0 0 4px 4px;background:linear-gradient(#26262a,#0d0d0f);z-index:2}
+.platter{position:absolute;left:24px;top:22px;width:306px;height:306px;border-radius:50%;z-index:2;
+  background:repeating-conic-gradient(from 0deg,#d8d8de 0 1.25deg,#8e8e96 1.25deg 2.5deg);
+  box-shadow:0 7px 0 #707078,0 8px 0 #4e4e55,0 16px 22px -4px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.5)}
+.platter:before{content:"";position:absolute;inset:7px;border-radius:50%;background:conic-gradient(from 25deg,#f3f3f7,#a0a0a8 12%,#f7f7fa 25%,#94949c 38%,#ececf0 50%,#9d9da5 62%,#f5f5f8 75%,#97979f 88%,#f3f3f7)}
+.mat{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle,#26262a 0 5%,#151517 6%);box-shadow:inset 0 2px 8px rgba(0,0,0,.7)}
+.vinyl{position:absolute;inset:15px;border-radius:50%;opacity:0;transition:opacity .15s}
+.vinyl .rot{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite;animation-play-state:paused}
+.vinyl .grooves{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,transparent 0 33.6%,#050506 33.8% 35.5%,transparent 35.7%),
+  radial-gradient(circle,transparent 0 47%,rgba(255,255,255,.07) 47.3%,transparent 47.9%,transparent 59%,rgba(255,255,255,.07) 59.3%,transparent 59.9%,transparent 71%,rgba(255,255,255,.07) 71.3%,transparent 71.9%,transparent 83%,rgba(255,255,255,.07) 83.3%,transparent 83.9%,transparent 97.2%,rgba(255,255,255,.14) 97.8%,#050506 98.6%),
+  repeating-radial-gradient(circle,#0c0c0d 0 .9px,#19191b .9px 1.6px,#101012 1.6px 2.3px);box-shadow:0 0 0 1px #000,0 2px 3px rgba(0,0,0,.5)}
+.vinyl .lab{position:absolute;inset:33.5%;border-radius:50%;background:var(--art,none) center/cover,var(--lab,#e891b4);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12),inset 0 0 14px rgba(0,0,0,.18)}
+.vinyl .lab:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 60%,rgba(0,0,0,.12) 61% 62%,transparent 63%)}
+.vinyl .lab .txt{position:absolute;inset:14%;display:grid;place-items:center;text-align:center;color:var(--labt,#fff);font:700 10px/1.1 var(--sans)}
+.vinyl .lab.has .txt{display:none}
+.sheen{position:absolute;inset:15px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:conic-gradient(from 35deg,transparent 0 5%,rgba(255,255,255,.2) 10%,rgba(255,230,240,.05) 14%,transparent 18%,transparent 50%,rgba(255,255,255,.16) 60%,rgba(230,240,255,.05) 64%,transparent 68%);
+  -webkit-mask:radial-gradient(circle,transparent 0 35.5%,#000 36%);mask:radial-gradient(circle,transparent 0 35.5%,#000 36%)}
 .loaded .vinyl,.loaded .sheen{opacity:1}
 .playing .vinyl .rot{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
-.spindle{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9a9aa2 60%,#6d6d75);box-shadow:0 1px 2px rgba(0,0,0,.6);z-index:3}
-.arm{position:absolute;left:0;top:0;width:480px;height:400px;pointer-events:none;z-index:4;overflow:visible}
-.arm .sw{transform-origin:398px 76px;transform:rotate(0deg);transition:transform 1.2s cubic-bezier(.45,.05,.3,1)}
-.playing .arm .sw{transform:rotate(31deg)}
+.spindle{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a5a5ad 55%,#5f5f67);box-shadow:0 2px 2px rgba(0,0,0,.6);z-index:3}
+.arm{position:absolute;left:0;top:0;width:480px;height:360px;pointer-events:none;z-index:5;overflow:visible}
+.arm .sw{transform-origin:398px 76px;transform:rotate(0deg);transition:transform 1.3s cubic-bezier(.45,.05,.3,1)}
+.playing .arm .sw{transform:rotate(30.5deg)}
+.arm .lift{transition:transform .5s .9s}
+.playing .arm .lift{transform:translate(0,0)}
 .ctl{position:absolute;z-index:4}
-.ss{left:36px;bottom:26px;width:66px;height:30px;border-radius:5px;background:linear-gradient(#f2f2f5,#b9b9c0);box-shadow:0 2px 0 #6c6c74,0 4px 6px rgba(0,0,0,.4),inset 0 1px 0 #fff;font:700 7px var(--sans);letter-spacing:.12em;color:#55555c;display:grid;place-items:center}
-.ss:active{transform:translateY(2px);box-shadow:0 0 0 #6c6c74,0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 #fff}
-.spd{bottom:30px;display:flex;gap:6px;left:116px}
-.spd i{width:26px;height:20px;border-radius:4px;background:linear-gradient(#e9e9ee,#a9a9b1);box-shadow:0 2px 0 #6c6c74;font:700 8px/20px var(--sans);text-align:center;color:#55555c;font-style:normal}
-.spd i.on{box-shadow:0 0 0 #6c6c74;transform:translateY(2px);background:linear-gradient(#d9d9de,#9d9da5)}
-.ledd{left:186px;bottom:38px;width:7px;height:7px;border-radius:50%;background:#5b1a1a;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
-.playing .ledd{background:#ff4d5e;box-shadow:0 0 8px #ff4d5e,0 0 2px #fff inset}
-.pitch{right:34px;bottom:44px;width:12px;height:110px;border-radius:6px;background:#2a1a12;box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
-.pitch:after{content:"";position:absolute;left:-7px;top:44px;width:26px;height:12px;border-radius:3px;background:linear-gradient(#f2f2f5,#a9a9b1);box-shadow:0 2px 3px rgba(0,0,0,.5)}
-.brand{position:absolute;left:210px;bottom:28px;font:400 22px var(--script);color:rgba(255,232,214,.75);z-index:4}
+.ss{left:30px;bottom:24px;width:70px;height:30px;border-radius:5px;background:linear-gradient(#fafafc,#c3c3ca 60%,#a8a8b0);box-shadow:0 3px 0 #606068,0 5px 7px rgba(0,0,0,.5),inset 0 1px 0 #fff;font:700 6.5px var(--sans);letter-spacing:.14em;color:#4c4c53;display:grid;place-items:center}
+.ss:active{transform:translateY(2px);box-shadow:0 1px 0 #606068,0 2px 3px rgba(0,0,0,.4),inset 0 1px 0 #fff}
+.spd{bottom:28px;display:flex;gap:6px;left:112px}
+.spd i{width:28px;height:20px;border-radius:4px;background:linear-gradient(#f0f0f3,#ababb3);box-shadow:0 3px 0 #606068,0 4px 5px rgba(0,0,0,.4);font:700 8px/20px var(--sans);text-align:center;color:#4c4c53;font-style:normal}
+.spd i.on{box-shadow:0 1px 0 #606068;transform:translateY(2px);background:linear-gradient(#dcdce1,#9d9da5)}
+.ledd{left:184px;bottom:36px;width:7px;height:7px;border-radius:50%;background:#4a1515;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+.playing .ledd{background:#ff4d5e;box-shadow:0 0 8px 1px #ff4d5e,inset 0 0 2px #fff}
+.knob{left:24px;top:22px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b9b9c1 45%,#6a6a72);box-shadow:0 4px 6px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.2);z-index:1}
+.knob:after{content:"";position:absolute;left:50%;top:4px;width:2px;height:9px;margin-left:-1px;background:#4c4c53;border-radius:1px}
+.tlight{left:24px;top:22px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#a9a9b1 50%,#5f5f67);box-shadow:0 3px 5px rgba(0,0,0,.5);z-index:1}
+.playing .tlight{box-shadow:0 3px 5px rgba(0,0,0,.5),0 0 14px 4px rgba(255,240,200,.45)}
+.pitch{right:26px;bottom:30px;width:14px;height:118px;border-radius:7px;background:#1a0f0a;box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
+.pitch:before{content:"";position:absolute;left:-12px;top:6px;bottom:6px;width:7px;background:repeating-linear-gradient(180deg,rgba(255,235,220,.6) 0 1px,transparent 1px 10px)}
+.pitch:after{content:"";position:absolute;left:-8px;top:50px;width:30px;height:14px;border-radius:3px;background:linear-gradient(#fbfbfd,#a5a5ad);box-shadow:0 3px 4px rgba(0,0,0,.6)}
+.brand{position:absolute;left:236px;bottom:26px;font:400 22px var(--script);color:rgba(255,226,206,.8);z-index:4;text-shadow:0 1px 1px rgba(0,0,0,.4)}
 .np{padding:14px 16px}
-.np .k{font:700 17px Caveat;color:#a77e88}
-.np .s{font:700 18px/1.2 var(--sans);margin-top:1px}
+.np .k{font:700 17px Caveat;color:#b17c8f}
+.np .row1{display:flex;gap:12px;align-items:center}
+.np .art{flex:none;width:58px;height:58px;border-radius:8px;background:var(--art,none) center/cover,linear-gradient(135deg,#f7c6d8,#e891b4);box-shadow:0 6px 12px -6px rgba(0,0,0,.45)}
+.np .s{font:700 18px/1.2 var(--sans)}
 .np .a{font-size:13px;color:var(--soft)}
-.np a{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--rose);text-decoration:none;font-weight:600}
+.np .lk{display:flex;gap:14px;margin-top:10px}
+.np .lk a{font-size:12.5px;color:var(--rose);text-decoration:none;font-weight:600}
+.np .bar2{height:3px;border-radius:2px;background:#f6dbe5;margin-top:12px;overflow:hidden}
+.np .bar2 i{display:block;height:100%;width:0;background:var(--pink)}
 .np iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:12px}
 .crate{min-width:0}
 .crate h3{font:700 16px var(--sans);margin:0 2px 2px}
-.crate p.h{font:600 17px Caveat;color:#a77e88;margin:0 2px 10px}
-.wall{background:linear-gradient(180deg,#f3e6df,#ead9d0);border-radius:16px;padding:16px 14px 6px;box-shadow:inset 0 2px 10px rgba(120,60,50,.12)}
+.crate p.h{font:600 17px Caveat;color:#b17c8f;margin:0 2px 10px}
+.wall{background:linear-gradient(180deg,#f7ebe6,#eedcd5);border-radius:14px;padding:16px 14px 6px;box-shadow:inset 0 2px 10px rgba(120,60,50,.12)}
 .row{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 6px 14px;margin-bottom:18px}
-.row:after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:14px;border-radius:2px;background:linear-gradient(180deg,#c99a6e 0 4px,#a8754c 4px,#8a5c3a);box-shadow:0 10px 12px -6px rgba(70,35,20,.55)}
-.slv{position:relative;aspect-ratio:1;border-radius:2px;transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:1;padding:0}
+.row:after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:14px;border-radius:2px;background:linear-gradient(180deg,#d4a67a 0 4px,#b07d52 4px,#8f603d);box-shadow:0 10px 12px -6px rgba(70,35,20,.55)}
+.slv{position:relative;aspect-ratio:1;transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:1;padding:0}
 .slv:hover{transform:rotate(0) translateY(-6px)}
-.slv .cv{position:absolute;inset:0;border-radius:2px;overflow:hidden;box-shadow:0 6px 10px -4px rgba(60,30,20,.55),inset 0 0 0 1px rgba(0,0,0,.08)}
-.slv .cv:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 40%,transparent 75%,rgba(0,0,0,.08))}
-.slv .disc0{position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1px,#1d1d1f 1px 2px);transform:translateX(0);transition:transform .4s;z-index:-1}
-.slv:hover .disc0{transform:translateX(16%)}
+.slv .cv{position:absolute;inset:0;border-radius:1.5px;overflow:hidden;box-shadow:0 7px 10px -4px rgba(60,30,20,.6),inset 0 0 0 1px rgba(0,0,0,.08)}
+.slv .cv img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.slv .cv img.real.ok{opacity:1}
+.slv .cv:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 40%,rgba(255,255,255,.08) 41%,transparent 43%),linear-gradient(118deg,rgba(255,255,255,.28),transparent 32%,transparent 78%,rgba(0,0,0,.12)),linear-gradient(90deg,rgba(0,0,0,.18),transparent 3%)}
+.slv .disc0{position:absolute;top:4%;bottom:4%;left:4%;right:4%;border-radius:50%;background:radial-gradient(circle,var(--lab,#e891b4) 0 30%,transparent 31%),repeating-radial-gradient(circle,#111 0 1px,#1e1e20 1px 2px);transition:transform .4s;z-index:-1}
+.slv:hover .disc0{transform:translateX(18%)}
 .slv.out .disc0{opacity:0}
-.slv.out .cv{filter:saturate(.6) brightness(.95)}
+.slv.out .cv{filter:saturate(.7) brightness(.96)}
 .slv.out:before{content:"spinning";position:absolute;left:50%;top:-10px;transform:translateX(-50%);z-index:3;font:700 14px Caveat;color:#fff;background:var(--rose);border-radius:99px;padding:0 8px;white-space:nowrap}
 .cvt{position:absolute;left:8%;right:8%;bottom:8%;text-align:left;line-height:1.02}
 .cvt b{display:block;font-size:13px;font-weight:400}
 .cvt small{display:block;font:600 6.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;opacity:.85}
-.flydisc{position:fixed;z-index:99999;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,#0d0d0e 0 1.2px,#1b1b1d 1.2px 2.1px);box-shadow:0 14px 24px rgba(0,0,0,.4)}
-.flydisc:after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--lab)}
+.flydisc{position:fixed;z-index:99999;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,#0c0c0d 0 .9px,#19191b .9px 1.6px,#101012 1.6px 2.3px);box-shadow:0 18px 28px rgba(0,0,0,.45);transform-origin:0 0}
+.flydisc:after{content:"";position:absolute;inset:33.5%;border-radius:50%;background:var(--art,none) center/cover,var(--lab)}
 
 /* ---------- phone ---------- */
 .home,.tabs{display:none}
@@ -543,35 +570,44 @@ const BODY = {
   music: () => `<div class="spin" id="spin">
     <div class="ttcol">
       <div class="ttw" id="ttw"><div class="tt" id="tt">
-        <div class="plinth"></div><div class="foot" style="left:30px"></div><div class="foot" style="right:30px"></div>
-        <div class="plate"></div>
-        <div class="platter"><div class="mat"></div><div class="vinyl" id="vinyl"><div class="rot"><div class="grooves"></div><div class="lab"><div><b id="lt"></b><small id="la"></small></div></div></div></div><div class="sheen"></div><div class="spindle"></div></div>
-        <svg class="arm" viewBox="0 0 480 400" aria-hidden="true">
-          <defs><linearGradient id="chr" x1="0" x2="1"><stop offset="0" stop-color="#8d8d95"/><stop offset=".45" stop-color="#f4f4f8"/><stop offset="1" stop-color="#7d7d85"/></linearGradient>
-          <radialGradient id="bse" cx=".4" cy=".35"><stop offset="0" stop-color="#f6f6fa"/><stop offset=".6" stop-color="#a5a5ad"/><stop offset="1" stop-color="#5f5f67"/></radialGradient></defs>
-          <rect x="386" y="282" width="24" height="16" rx="3" fill="#2a2a2d"/><path d="M390 284h16v-6h-4v3h-8v-3h-4z" fill="url(#chr)"/>
-          <circle cx="398" cy="76" r="30" fill="#1f1f22" opacity=".55"/>
-          <circle cx="398" cy="76" r="24" fill="url(#bse)"/>
-          <g class="sw">
-            <rect x="389" y="22" width="18" height="30" rx="4" fill="url(#chr)" stroke="#5f5f67" stroke-width=".6"/>
-            <rect x="389" y="30" width="18" height="3" fill="#5f5f67" opacity=".5"/>
-            <path d="M398 76V258l-16 30" fill="none" stroke="#5f5f67" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M398 76V258l-16 30" fill="none" stroke="url(#chr)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <g transform="rotate(28 382 288)"><rect x="372" y="282" width="20" height="26" rx="3" fill="#2b2b2e"/><rect x="375" y="300" width="14" height="9" rx="1.5" fill="#c24a6a"/><path d="M392 290h8" stroke="url(#chr)" stroke-width="2.5" stroke-linecap="round"/></g>
-            <circle cx="398" cy="76" r="9" fill="url(#bse)" stroke="#5f5f67" stroke-width=".8"/>
-          </g>
-        </svg>
-        <button class="ctl ss" type="button" id="ss" aria-label="start or stop">START · STOP</button>
-        <div class="ctl spd"><i class="on">33</i><i>45</i></div>
-        <div class="ctl ledd"></div>
-        <div class="ctl pitch"></div>
-        <div class="brand">heavenly</div>
+        <div class="tshadow"></div>
+        <div class="d3"><div class="top"></div><div class="fface"></div><span class="hinge" style="left:70px"></span><span class="hinge" style="right:70px"></span>
+          <div class="platter"><div class="mat"></div><div class="vinyl" id="vinyl"><div class="rot"><div class="grooves"></div><div class="lab" id="vlab"><div class="txt" id="lt"></div></div></div></div><div class="sheen"></div><div class="spindle"></div></div>
+          <svg class="arm" viewBox="0 0 480 360" aria-hidden="true">
+            <defs><linearGradient id="chr" x1="0" x2="1"><stop offset="0" stop-color="#85858d"/><stop offset=".45" stop-color="#fbfbfe"/><stop offset="1" stop-color="#77777f"/></linearGradient>
+            <radialGradient id="bse" cx=".4" cy=".35"><stop offset="0" stop-color="#fbfbfe"/><stop offset=".55" stop-color="#a9a9b1"/><stop offset="1" stop-color="#55555d"/></radialGradient>
+            <filter id="ash" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+            <circle cx="440" cy="150" r="13" fill="url(#bse)"/><path d="M440 139v5" stroke="#4c4c53" stroke-width="2"/>${[...Array(9)].map((_, k) => `<path d="M440 133v-3" stroke="rgba(255,230,210,.6)" stroke-width="1" transform="rotate(${-80 + k * 20} 440 150)"/>`).join('')}
+            <rect x="426" y="196" width="10" height="34" rx="3" fill="#1d1d20"/><rect x="424" y="202" width="14" height="9" rx="2" fill="url(#chr)"/>
+            <rect x="386" y="276" width="24" height="18" rx="4" fill="#1d1d20"/><path d="M390 278h16v-7h-4v3h-8v-3h-4z" fill="url(#chr)"/>
+            <circle cx="398" cy="76" r="32" fill="#120a06" opacity=".55"/>
+            <circle cx="398" cy="76" r="26" fill="url(#bse)"/><circle cx="398" cy="76" r="18" fill="none" stroke="#6a6a72" stroke-width=".8"/>
+            <g class="sw">
+              <g transform="translate(9 12)" filter="url(#ash)" opacity=".55"><path d="M398 76V256l-16 30" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="370" y="282" width="22" height="28" rx="3" fill="#000" transform="rotate(28 382 288)"/></g>
+              <rect x="388" y="16" width="20" height="34" rx="5" fill="url(#chr)" stroke="#55555d" stroke-width=".6"/>
+              <rect x="388" y="24" width="20" height="2.5" fill="#55555d" opacity=".5"/><rect x="388" y="40" width="20" height="2.5" fill="#55555d" opacity=".5"/>
+              <path d="M398 76C398 140 404 200 398 256l-16 30" fill="none" stroke="#4e4e56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M398 76C398 140 404 200 398 256l-16 30" fill="none" stroke="url(#chr)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <g transform="rotate(28 382 288)"><rect x="371" y="280" width="22" height="28" rx="3.5" fill="#26262a"/><rect x="371" y="280" width="22" height="5" rx="2" fill="#3a3a40"/><rect x="374" y="298" width="16" height="10" rx="2" fill="#e05a85"/><rect x="380" y="306" width="4" height="4" fill="#c9c9cf"/><path d="M393 287h9" stroke="url(#chr)" stroke-width="2.6" stroke-linecap="round"/></g>
+              <circle cx="398" cy="76" r="10" fill="url(#bse)" stroke="#55555d" stroke-width=".8"/>
+            </g>
+          </svg>
+          <span class="ctl tlight"></span>
+          <button class="ctl ss" type="button" id="ss" aria-label="start or stop">START · STOP</button>
+          <div class="ctl spd"><i class="on">33</i><i>45</i></div>
+          <div class="ctl ledd"></div>
+          <div class="ctl pitch"></div>
+          <div class="brand">heavenly</div>
+        </div>
       </div></div>
-      <div class="np card" id="np"><div class="k">now spinning</div><div class="s" id="ns">pick a record off the shelf</div><div class="a" id="na">from my playlist “peace at last”</div><a id="nl" href="https://open.spotify.com/playlist/7wBQwaLTlw8X6ymxcEE72W" ${ext}>open the playlist in spotify ↗</a>
+      <div class="np card" id="np"><div class="k">now spinning</div>
+        <div class="row1"><span class="art" id="nart"></span><div><div class="s" id="ns">pick a record off the shelf</div><div class="a" id="na">from my playlist “peace at last”</div></div></div>
+        <div class="bar2"><i id="prog"></i></div>
+        <div class="lk"><a id="nam" href="https://open.spotify.com/playlist/7wBQwaLTlw8X6ymxcEE72W" ${ext}>the whole playlist on spotify ↗</a><a id="nsp" href="#" ${ext} hidden>spotify ↗</a></div>
         <iframe src="https://open.spotify.com/embed/playlist/7wBQwaLTlw8X6ymxcEE72W?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="peace at last, heavenly's playlist on Spotify"></iframe></div>
     </div>
-    <div class="crate"><h3>the record shelf</h3><p class="h">pull one out to play it ♡</p>
-      <div class="wall">${[0, 1, 2].map(r => `<div class="row">${RECORDS.slice(r * 4, r * 4 + 4).map((t, j) => { const i = r * 4 + j; return `<button class="slv" type="button" data-rec="${i}" style="--r:${[-1.5, 1, -.5, 2, 1.5, -1][i % 6]}deg" aria-label="${esc(t[0])} by ${esc(t[1])}"><span class="disc0"></span><span class="cv" style="--bg1:${t[2]};background:linear-gradient(160deg,${t[2]},${t[3]})"><svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%">${MOTIF[t[6]](t[4])}</svg><span class="cvt" style="color:${t[4]}"><b style="font-family:'${t[5]}'">${esc(t[0])}</b><small>${esc(t[1])}</small></span></span></button>`; }).join('')}</div>`).join('')}</div>
+    <div class="crate"><h3>the record shelf</h3><p class="h">pull one out to play a preview ♡</p>
+      <div class="wall">${[0, 1, 2].map(r => `<div class="row">${RECORDS.slice(r * 4, r * 4 + 4).map((t, j) => { const i = r * 4 + j; return `<button class="slv" type="button" data-rec="${i}" style="--r:${[-1.5, 1, -.5, 2, 1.5, -1][i % 6]}deg;--lab:${t[7]}" aria-label="${esc(t[0])} by ${esc(t[1])}"><span class="disc0"></span><span class="cv" style="--bg1:${t[2]};background:linear-gradient(160deg,${t[2]},${t[3]})"><svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%">${MOTIF[t[6]](t[4])}</svg><span class="cvt" style="color:${t[4]}"><b style="font-family:'${t[5]}'">${esc(t[0])}</b><small>${esc(t[1])}</small></span><img class="real" alt="" data-i="${i}"></span></button>`; }).join('')}</div>`).join('')}</div>
     </div>
   </div>`,
   notes: () => { const g = {}; POSTS.forEach(p => (g[p.m] = g[p.m] || []).push(p));
@@ -750,45 +786,93 @@ function wire(id, o, again) {
   if (id === 'puzzles' && !again) { const s = document.createElement('script'); s.src = 'js/puzzles.js'; document.body.append(s); }
 }
 
+/* ---------- real covers + 30 second previews, looked up live from Apple Music (Deezer as a backup) ---------- */
+const ART = {};
+const jsonp = (url, key) => new Promise(res => {
+  const cb = '__cb' + Math.random().toString(36).slice(2), sc = document.createElement('script');
+  const done = v => { clearTimeout(t); delete window[cb]; sc.remove(); res(v); };
+  const t = setTimeout(() => done(null), 7000);
+  window[cb] = d => done(d); sc.onerror = () => done(null);
+  sc.src = url + (url.includes('?') ? '&' : '?') + key + '=' + cb; document.head.append(sc);
+});
+const norm = x => (x || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+function lookup(i) {
+  if (ART[i]) return Promise.resolve(ART[i]);
+  try { const c = JSON.parse(localStorage.getItem('rec2_' + i) || 'null'); if (c && c.t > Date.now() - 6048e5) { ART[i] = c; return Promise.resolve(c); } } catch (e) {}
+  const [song, artist] = RECORDS[i], ns = norm(song), na = norm(artist).split(' ')[0];
+  const save = v => { if (v) { v.t = Date.now(); ART[i] = v; try { localStorage.setItem('rec2_' + i, JSON.stringify(v)); } catch (e) {} } return v; };
+  return jsonp('https://itunes.apple.com/search?entity=song&limit=10&term=' + encodeURIComponent(artist + ' ' + song), 'callback').then(d => {
+    const rs = (d && d.results) || [];
+    const r = rs.find(x => norm(x.trackName).startsWith(ns) && norm(x.artistName).includes(na)) || rs.find(x => norm(x.artistName).includes(na) && norm(x.trackName).includes(ns.split(' ')[0]));
+    if (r && r.artworkUrl100) return save({ art: r.artworkUrl100.replace(/\d+x\d+bb/, '600x600bb'), prev: r.previewUrl || '', url: r.trackViewUrl || '' });
+    return jsonp('https://api.deezer.com/search?output=jsonp&q=' + encodeURIComponent(`artist:"${artist}" track:"${song}"`), 'callback').then(z => {
+      const x = z && z.data && z.data[0]; return x ? save({ art: x.album.cover_xl || x.album.cover_big, prev: x.preview || '', url: x.link || '' }) : null;
+    });
+  }).catch(() => null);
+}
+function paintCovers(root) {
+  root.querySelectorAll('img.real[data-i]').forEach(img => {
+    const i = +img.dataset.i;
+    lookup(i).then(a => { if (!a || !a.art || img.src) return; img.onload = () => img.classList.add('ok'); img.onerror = () => img.remove(); img.src = a.art; img.closest('.slv').style.setProperty('--art', `url("${a.art}")`); });
+  });
+}
+
 /* ---------- the turntable ---------- */
+const audio = new Audio(); audio.preload = 'none';
 function turntable(el) {
-  const ttw = $('#ttw', el), tt = $('#tt', el), spin = $('#spin', el), vinyl = $('#vinyl', el);
+  const ttw = $('#ttw', el), tt = $('#tt', el), vinyl = $('#vinyl', el), vlab = $('#vlab', el), prog = $('#prog', el);
   const fit = () => { tt.style.transform = `scale(${ttw.clientWidth / 480})`; };
   fit(); new ResizeObserver(fit).observe(ttw);
+  paintCovers(el);
   let cur = -1, busy = false;
-  const setPlay = on => { tt.classList.toggle('playing', on); document.body.classList.toggle('spinning', on); };
+  const setPlay = on => {
+    tt.classList.toggle('playing', on); document.body.classList.toggle('spinning', on);
+    if (on && audio.src) { audio.muted = false; audio.play().catch(() => {}); } else audio.pause();
+  };
+  audio.addEventListener('timeupdate', () => { prog.style.width = audio.duration ? (audio.currentTime / audio.duration * 100) + '%' : '0'; });
+  audio.addEventListener('ended', () => { setPlay(false); audio.currentTime = 0; });
+  el.addEventListener('hidden', () => setPlay(false));
   $('#ss', el).onclick = () => { if (cur < 0) { const s = el.querySelector('.slv'); s && s.click(); return; } setPlay(!tt.classList.contains('playing')); };
   el.addEventListener('click', e => {
     const s = e.target.closest('.slv'); if (!s || busy) return;
     const i = +s.dataset.rec; if (i === cur) { setPlay(!tt.classList.contains('playing')); return; }
-    const [song, artist, , , , , , lab] = RECORDS[i];
+    const [song, artist, , , , , , lab] = RECORDS[i], a = ART[i] || {};
     busy = true; setPlay(false);
-    const go = () => {
-      el.querySelectorAll('.slv').forEach(x => x.classList.toggle('out', x === s));
-      const a = s.getBoundingClientRect(), b = vinyl.getBoundingClientRect();
-      tt.classList.remove('loaded');
-      const d = document.createElement('div'); d.className = 'flydisc'; d.style.setProperty('--lab', lab);
-      Object.assign(d.style, { left: a.left + a.width * .04 + 'px', top: a.top + a.height * .04 + 'px', width: a.width * .92 + 'px', height: a.height * .92 + 'px' });
-      document.body.append(d);
-      const sx = b.width / (a.width * .92), dx = b.left - (a.left + a.width * .04), dy = b.top - (a.top + a.height * .04);
-      const fly = still ? Promise.resolve() : d.animate([
-        { transform: 'translate(0,0) scale(1) rotate(0)' },
-        { transform: `translate(${a.width * .5}px,${-a.height * .25}px) scale(1.08) rotate(60deg)`, offset: .25 },
-        { transform: `translate(${dx}px,${dy}px) scale(${sx}) rotate(300deg)` }
-      ], { duration: 950, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).finished.catch(() => {});
-      fly.then(() => {
-        d.remove(); cur = i; vinyl.style.setProperty('--lab', lab);
-        $('#lt', el).textContent = song; $('#la', el).textContent = artist;
-        tt.classList.add('loaded'); setTimeout(() => setPlay(true), 120); busy = false;
-      });
-    };
+    /* start the preview muted inside the tap so phones allow it, then unmute when the needle drops */
+    audio.removeAttribute('src');
+    if (a.prev) { audio.src = a.prev; audio.muted = true; audio.currentTime = 0; audio.play().catch(() => {}); }
     const wc = el.querySelector('.wc'), tr = ttw.getBoundingClientRect(), wr = wc.getBoundingClientRect();
     const needScroll = tr.top < wr.top || tr.bottom > wr.bottom;
     if (needScroll) wc.scrollTo({ top: Math.max(0, wc.scrollTop + tr.top - wr.top - 16), behavior: still ? 'auto' : 'smooth' });
-    setTimeout(go, (cur >= 0 ? 500 : 0) + (needScroll ? 450 : 0));
-    $('#ns', el).textContent = song; $('#na', el).textContent = artist;
-    document.querySelectorAll('.wsong').forEach(x => x.textContent = song); document.querySelectorAll('.wart').forEach(x => x.textContent = artist); document.querySelectorAll('.ws .mv').forEach(x => x.style.setProperty('--wlab', lab));
-    const nl = $('#nl', el); nl.href = 'https://open.spotify.com/search/' + encodeURIComponent(song + ' ' + artist); nl.textContent = 'open in spotify ↗';
+    const go = () => {
+      el.querySelectorAll('.slv').forEach(x => x.classList.toggle('out', x === s));
+      tt.classList.remove('loaded');
+      const r0 = s.getBoundingClientRect(), b = vinyl.getBoundingClientRect();
+      const w0 = r0.width * .92, x0 = r0.left + r0.width * .04, y0 = r0.top + r0.height * .04;
+      const d = document.createElement('div'); d.className = 'flydisc'; d.style.setProperty('--lab', lab); if (a.art) d.style.setProperty('--art', `url("${a.art}")`);
+      Object.assign(d.style, { left: x0 + 'px', top: y0 + 'px', width: w0 + 'px', height: w0 + 'px' });
+      document.body.append(d);
+      const sx = b.width / w0, sy = b.height / w0, dx = b.left - x0, dy = b.top - y0;
+      const fly = still ? Promise.resolve() : d.animate([
+        { transform: 'translate(0,0) scale(1)' },
+        { transform: `translate(${r0.width * .55}px,${-r0.height * .3}px) scale(1.06)`, offset: .25 },
+        { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }
+      ], { duration: 950, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).finished.catch(() => {});
+      fly.then(() => {
+        d.remove(); cur = i; vinyl.style.setProperty('--lab', lab);
+        const A = ART[i] || a; vlab.classList.toggle('has', !!A.art); vlab.style.setProperty('--art', A.art ? `url("${A.art}")` : 'none'); $('#lt', el).textContent = song;
+        tt.classList.add('loaded');
+        setTimeout(() => { if (audio.src) audio.currentTime = 0; setPlay(true); busy = false; }, 150);
+      });
+    };
+    setTimeout(go, (cur >= 0 ? 450 : 0) + (needScroll ? 450 : 0));
+    $('#ns', el).textContent = song; $('#na', el).textContent = artist; prog.style.width = '0';
+    $('#nart', el).style.setProperty('--art', a.art ? `url("${a.art}")` : 'none');
+    const q = encodeURIComponent(song + ' ' + artist), nam = $('#nam', el), nsp = $('#nsp', el);
+    nam.href = a.url || 'https://music.apple.com/us/search?term=' + q; nam.textContent = 'apple music ↗';
+    nsp.href = 'https://open.spotify.com/search/' + q; nsp.hidden = false;
+    document.querySelectorAll('.wsong').forEach(x => x.textContent = song); document.querySelectorAll('.wart').forEach(x => x.textContent = artist);
+    document.querySelectorAll('.ws .mv').forEach(x => { x.style.setProperty('--wlab', lab); x.style.setProperty('--wart', a.art ? `url("${a.art}")` : 'none'); });
   });
 }
 
